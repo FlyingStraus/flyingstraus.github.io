@@ -60,6 +60,12 @@
   .latest ul { margin: 0; padding-left: 18px; }
   .where { font-weight: 500; margin: 0 0 6px; }
   #mini-map { width: 100%; height: 170px; border-radius: 10px; background: var(--panel); }
+  .demo { display: block; margin-top: 22px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; text-decoration: none; transition: border-color 0.2s; }
+  .demo:hover { border-color: var(--accent); color: var(--text); }
+  .demo img { display: block; width: 100%; height: auto; }
+  .demo-text { display: block; padding: 14px 18px 16px; color: var(--muted); }
+  .demo-text strong { display: block; color: var(--text); font-size: 21px; font-weight: 500; }
+  .demo-text em { font-style: normal; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .ai { display: flex; gap: 12px; margin-top: 22px; color: var(--muted); }
   .ai span:first-child { color: var(--accent); font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
 
@@ -161,12 +167,17 @@
       <p class="where">Now: <span id="where"></span></p>
       <ul>
         <li>Back in Astana at Network School</li>
-        <li>Building my own startup</li>
+        <li>Building <a href="https://flyingstraus.github.io/deroute-site/?for=mysite">DeRoute</a>, an AI travel planner</li>
         <li>Drafting a video series: nobody is ever ready, and everything starts with a tiny step</li>
       </ul>
     </div>
     <svg id="mini-map" role="img" aria-label="Map showing where Alzhan is now"></svg>
   </div>
+
+  <a class="demo reveal" href="https://flyingstraus.github.io/deroute-site/?for=mysite">
+    <img src="photos/deroute-demo.jpg" width="1440" height="810" alt="DeRoute demo: the question Where do you want to go today above planet Mars, with a starship flying between two places">
+    <span class="demo-text"><strong>DeRoute</strong>An AI travel planner that feels like a friend who travels a lot. I coded this demo in 2 hours. <em>Try it</em></span>
+  </a>
 
   <p class="ai reveal"><span>AI-native</span><span>Every day starts and ends in my own second brain: a team of AI agents that plans my day, drafts my messages and keeps every task.</span></p>
 
@@ -253,7 +264,7 @@
 <script>
   // ---- Edit these lines to update the site ----
   const SITE = {
-    latestDate: "9 Nov 2026",
+    latestDate: "16 Dec 2026",
     // Where I've been, oldest first. The last line is where I am now (the "Now:" box and the pin).
     // Moving? Add one line at the bottom.
     history: [
