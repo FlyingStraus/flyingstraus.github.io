@@ -141,6 +141,11 @@
     .js .reveal { opacity: 1; transform: none; transition: none; }
     .pulse { animation: none; opacity: 0; }
   }
+  /* card to /writing/ */
+  .wcard { display: grid; grid-template-columns: 1fr 45%; margin-top: 22px; border-radius: 16px; overflow: hidden; background: #f7f7f5; text-decoration: none; }
+  .wcard strong { align-self: center; padding: 30px 22px; color: #111; font-weight: 500; font-size: 26px; line-height: 1.2; }
+  .wcard:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .wcard span { background: url(writing/preview.jpg) right center / cover; mix-blend-mode: multiply; min-height: 116px; }
   @media (max-width: 620px) {
     main { padding-top: 48px; }
     .hero { flex-direction: column; align-items: flex-start; }
@@ -175,6 +180,8 @@
     </div>
     <svg id="mini-map" role="img" aria-label="Map showing where Alzhan is now"></svg>
   </div>
+
+  <a class="wcard reveal" href="writing/"><strong>My writing</strong><span></span></a>
 
   <a class="demo reveal" href="https://flyingstraus.github.io/deroute-site/?for=mysite">
     <img src="photos/deroute-demo.jpg" width="1440" height="810" alt="DeRoute demo: the question Where do you want to go today above planet Mars, with a starship flying between two places">

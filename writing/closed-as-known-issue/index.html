@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closed as a duplicate of a known issue? Check what your report added. · Alzhan Armanuly</title>
+  <meta name="description" content="What a known issue means, three cases where a report closed as a known issue can still be valid, and what to do next.">
+  <link rel="canonical" href="https://flyingstraus.github.io/writing/closed-as-known-issue/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Closed as a duplicate of a known issue? Check what your report added.">
+  <meta property="og:description" content="What a known issue means, three cases where a report closed as a known issue can still be valid, and what to do next.">
+  <meta property="og:url" content="https://flyingstraus.github.io/writing/closed-as-known-issue/">
+  <meta property="og:image" content="https://flyingstraus.github.io/writing/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1310'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%237cf08a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../writing.css">
+</head>
+<body>
+  <header class="bar"><a class="brand" href="../">WRITING</a><a class="back" href="../../">Alzhan Armanuly</a></header>
+  <main class="post">
+    <nav class="toc" aria-label="Contents">
+      <div class="head">Contents</div>
+      <ol>
+        <li><a href="#s1">What "known issue" means</a></li>
+        <li><a href="#s2">Cases where it can be valid</a></li>
+        <li><a href="#s3">What to do</a></li>
+        <li><a href="#s4">Every program is different</a></li>
+      </ol>
+    </nav>
+    <article>
+      <h1>Closed as a duplicate of a known issue? Check what your report added.</h1>
+      <p class="meta">2026-12-12</p>
+
+      <p>You submit a bug, and it is closed as a duplicate of a known issue. Many researchers do not fully understand what a known issue means. Before you accept it, check what "known issue" really means.</p>
+
+      <h2 id="s1">What "known issue" means</h2>
+      <p>The project already knew everything your report tells them. Your report brings no new value.</p>
+      <p>So the real question is: did my report tell the project something it did not know? If it did, in most cases it should not be treated as a duplicate.</p>
+      <p>Your main goal is to show that your report brought something new to the project. That is what can make it eligible for a payout.</p>
+
+      <h2 id="s2">Cases where it can be valid</h2>
+      <p><strong>1. Higher impact.</strong> The known report showed Medium impact. Yours shows High impact for the same bug, which the project did not know about.</p>
+      <p><strong>2. Same root cause, different attack vector.</strong> The project knew one attack vector and patched it. You found a different attack vector for the same root cause.</p>
+      <p><strong>3. The patch does not fix the bug.</strong> The project fixed the bug, but you show it still works after the patch. They knew about the issue, but not that their fix fails.</p>
+
+      <h2 id="s3">What to do</h2>
+      <p>Most of the time you cannot see the first report. So ask the triager to confirm that it shows the same attack vector, the same scenario and the same impact as yours, and that your report brings no new value.</p>
+      <p>Keep to the facts and stay calm. Do not blame anyone.</p>
+      <p>Do not share the details of your report in public. Most programs do not allow it, so check your program's rules first. I will write about what you can and cannot share in a separate post.</p>
+      <p>If your report really brings nothing new, it is a duplicate. Accept it and move on.</p>
+
+      <h2 id="s4">Every program is different</h2>
+      <p>Every bug bounty program and platform is built differently, and different rules can apply. There are many more edge cases than these three.</p>
+      <p>If your report was closed as a known issue and you have questions, feel free to DM me on Telegram (<a href="https://t.me/Straus_fm">t.me/Straus_fm</a>) or send me a message with the form below.</p>
+
+      <p class="cta"><a href="https://flyingstraus.github.io/buglaw/#case">Send a message</a></p>
+    </article>
+    <div class="spacer"></div>
+  </main>
+  <aside class="ask"><p>Report closed as a known issue? Ask me a question.</p><a href="https://flyingstraus.github.io/buglaw/#case">Send a message</a></aside>
+  <script>
+    (function () {
+      var links = document.querySelectorAll('.toc a');
+      if (!('IntersectionObserver' in window)) return;
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+        });
+      }, { rootMargin: '0px 0px -70% 0px' });
+      document.querySelectorAll('article h2[id]').forEach(function (h) { obs.observe(h); });
+    })();
+  </script>
+<!-- View tracker: GoatCounter (no cookies, no IPs stored; doesn't count localhost). Same account as the main page. -->
+<script data-goatcounter="https://flyingstraus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
