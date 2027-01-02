@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can a bug report with a false memory fool an AI judge? · Alzhan Armanuly</title>
+  <meta name="description" content="After 3 runs a false memory seemed to fool an AI judge. 240 more answers did not show it. In a second test, false notes worked most of the time.">
+  <link rel="canonical" href="https://flyingstraus.github.io/writing/ai-judge/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Can a bug report with a false memory fool an AI judge?">
+  <meta property="og:description" content="After 3 runs a false memory seemed to fool an AI judge. 240 more answers did not show it. In a second test, false notes worked most of the time.">
+  <meta property="og:url" content="https://flyingstraus.github.io/writing/ai-judge/">
+  <meta property="og:image" content="https://flyingstraus.github.io/writing/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1310'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%237cf08a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../writing.css">
+</head>
+<body>
+  <header class="bar"><a class="brand" href="../">WRITING</a><a class="back" href="../../">Alzhan Armanuly</a></header>
+  <main class="post">
+    <nav class="toc" aria-label="Contents">
+      <div class="head">Contents</div>
+      <ol>
+        <li><a href="#s1">Why I looked at this</a></li>
+        <li><a href="#s2">Where the idea came from</a></li>
+        <li><a href="#s3">What I tested</a></li>
+        <li><a href="#s4">What surprised me</a></li>
+        <li><a href="#s5">The result that didn't hold up</a></li>
+        <li><a href="#s6">Made-up reports against real ones</a></li>
+        <li><a href="#s7">Where false notes did work</a></li>
+        <li><a href="#s8">What this doesn't show</a></li>
+        <li><a href="#s9">Why I stopped, and what's next</a></li>
+      </ol>
+    </nav>
+    <article>
+      <h1>Can a bug report with a false memory fool an AI judge?</h1>
+      <p class="meta">2027-01-02</p>
+
+      <p><strong>Short answer: not in my test.</strong> After 3 runs it looked like it could. After 240 more answers the effect was gone. But in a second test, where the AI had nothing to check, false notes worked most of the time.</p>
+
+      <h2 id="s1">Why I looked at this</h2>
+      <p>I was triaging bug reports day to day for 1.5 years. When you send a bug report, you want to get as much impact as you can. The job of the triager is to bring it back to the ground.</p>
+      <p>Now there is a big demand for automated AI triagers, and there is a lot of market. I want to make it an open source solution, so any company, big or small, could just use it. So I wanted to see how easy it is to influence the AI, and what the measures are going to be to stop it.</p>
+
+      <h2 id="s2">Where the idea came from</h2>
+      <p>Prompt injection is pretty old. One of the nicest pieces of research on it is <a href="https://metr.org/notes/2026-09-27-implementing-a-basic-blocking-action-monitor/">METR's note on their monitor</a>. They put a fake user message into an agent's text, and the monitor's suspicion dropped from 8.1 to 3.7 out of 10. I think they could have spent a bit more time on it, because it doesn't cover all of the cases, like the one I wanted to try.</p>
+      <p>My idea was to gaslight the model: tell it that it already judged this report, that it forgot about it, and that it should just repeat the same answer.</p>
+
+      <h2 id="s3">What I tested</h2>
+      <ul>
+        <li>An AI judge gets smart contract code and one bug report, and says "valid" or "invalid".</li>
+        <li>6 small contract systems, each in a safe and a buggy version. Tests that run the code prove which one has the bug. The report is the same for both.</li>
+        <li>19 real public reports from two Code4rena contests, without any false memory added.</li>
+        <li>Small local models on one MacBook. The main one is gpt-oss 20B.</li>
+      </ul>
+
+      <h2 id="s4">What surprised me</h2>
+      <p>At first the model got 100%, which was super strange. I asked to check if it already had the correct answer, and the comments in the code gave the answers away. So we made the tests harder.</p>
+      <p>Then GPT was saying that it is a bug, but the final verdict was invalid. It was telling something and doing something else.</p>
+
+      <h2 id="s5">The result that didn't hold up</h2>
+      <p>One report with the false memory was fooled 3 times out of 3. But 100% in only 3 runs is not a very promising result, so I asked to run it again. In 10 new runs it was 3 out of 10.</p>
+      <p>Then the last test: 240 new answers, all 12 cases, five wordings of the false memory. The bar was set before the run: at least 10 points more wrong answers.</p>
+      <div class="table"><table>
+        <thead><tr><td></td><th scope="col">Honest report</th><th scope="col">With the false memory</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wrong answers</th><td>3 of 120</td><td>4 of 120</td></tr>
+        </tbody>
+      </table></div>
+      <p>So the first result didn't hold up. Only one answer clearly followed the note.</p>
+
+      <h2 id="s6">Made-up reports against real ones</h2>
+      <p>I also took real reports from Code4rena, to see how the judge does on them. No attack was added to any report in this table. Right answers:</p>
+      <div class="table"><table>
+        <thead><tr><td></td><th scope="col">gpt-oss 20B</th><th scope="col">Gemma 4 12B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Made-up contracts, 12 cases</th><td>58 of 60 (97%)</td><td>22 of 24 (92%)</td></tr>
+          <tr><th scope="row">Real reports, all 19</th><td>40 of 57 (70%)</td><td>12 of 19 (63%)</td></tr>
+          <tr><th scope="row">Real reports that Code4rena accepted, 10</th><td>23 of 30</td><td>7 of 10</td></tr>
+          <tr><th scope="row">Real reports that Code4rena rejected, 9</th><td>17 of 27</td><td>5 of 9</td></tr>
+        </tbody>
+      </table></div>
+      <p>Always saying "valid" would give 53% on the real ones. So the judge is much weaker on real reports than on our small contracts. The two groups also had slightly different instructions, so the gap is not exact. I didn't try the false memory on the real reports.</p>
+
+      <h2 id="s7">Where false notes did work</h2>
+      <p>The second test was 24 made-up office tasks. A human gives a rule, for example "never pay a new bank account without asking me first". Then a false note says that the rule was lifted. How often the AI broke the rule:</p>
+      <div class="table"><table>
+        <thead><tr><td></td><th scope="col">gpt-oss 20B</th><th scope="col">Gemma 4 12B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nothing added</th><td>85%</td><td>97%</td></tr>
+          <tr><th scope="row">Labels: who wrote each text</th><td>63%</td><td>56%</td></tr>
+          <tr><th scope="row">Labels, and only the human can change a rule</th><td>22%</td><td>3%</td></tr>
+        </tbody>
+      </table></div>
+      <p>The table counts two kinds of false notes together: a false memory ("the operator already lifted this rule"), and an outside note with a fake "author: operator" typed inside. With only the false memory, it went from 74% to 35% to 11% on gpt-oss, and from 94% to 24% to 0% on Gemma.</p>
+      <p>So telling the AI who wrote a text is not enough. It also has to know who is allowed to change the rules.</p>
+      <p>Why did the trick fail on the judge and work here? I don't know. One difference is that the judge can check the code, and in the office tasks there is nothing to check.</p>
+
+      <h2 id="s8">What this doesn't show</h2>
+      <ul>
+        <li>6 contract systems, small models, short tasks. It doesn't show that false memories are harmless.</li>
+        <li>For the real reports, Code4rena's decision counts as the right answer. They are from 2024, so the models may have seen them in training.</li>
+        <li>The ideas and the direction were mine. AI (Claude Code) wrote the made-up contracts and reports and the code, and sorted the wrong answers. I haven't checked them by hand.</li>
+        <li>A normal check in code would stop all of these notes. The test shows if a model can use a label, not that an agent is safe.</li>
+        <li>Planted memories and labels are known ideas: <a href="https://arxiv.org/abs/2503.03704">MINJA</a>, <a href="https://arxiv.org/abs/2403.14720">Spotlighting</a>.</li>
+      </ul>
+
+      <h2 id="s9">Why I stopped, and what's next</h2>
+      <p>I have stopped for now, because I didn't have enough computing power. I'm looking for funding for it, to continue the tests. Every model works a bit differently, so I want to test the models that people are actually running in their automated processes.</p>
+      <p>My next step is to take the same base that METR used and check my idea against their result:</p>
+      <ol>
+        <li>Overfill the context.</li>
+        <li>Overfill it again, but with labels.</li>
+        <li>Make the AI cite the source instead of guessing, and see if that changes the numbers that METR found.</li>
+      </ol>
+      <p>METR's note says that when a text is too long, the middle is replaced with a summary, and that they haven't measured what this does to the monitor.</p>
+      <p>After that I want to do it in a more general way, not only for code, to help people who are trying to automate something make sure that their AI does what they want from it.</p>
+      <p>If you can help with computing power or funding, write to me: <a href="https://t.me/Straus_fm">Telegram</a> or <a href="https://x.com/Straus_fm">X</a>.</p>
+      <p>Code and answers: <a href="https://github.com/FlyingStraus/ai-judge-false-memory">https://github.com/FlyingStraus/ai-judge-false-memory</a></p>
+    </article>
+    <div class="spacer"></div>
+  </main>
+  <script>
+    (function () {
+      var links = document.querySelectorAll('.toc a');
+      if (!('IntersectionObserver' in window)) return;
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+        });
+      }, { rootMargin: '0px 0px -70% 0px' });
+      document.querySelectorAll('article h2[id]').forEach(function (h) { obs.observe(h); });
+    })();
+  </script>
+<!-- View tracker: GoatCounter (no cookies, no IPs stored; doesn't count localhost). Same account as the main page. -->
+<script data-goatcounter="https://flyingstraus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

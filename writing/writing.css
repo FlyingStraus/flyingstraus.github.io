@@ -41,8 +41,12 @@ article h1 { font-family: inherit; font-weight: 600; font-size: clamp(34px, 4.4v
 article .meta { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; color: var(--dim); font-size: 12px; margin: 0 0 40px; }
 article h2 { font-weight: 600; font-size: 24px; line-height: 1.25; margin: 48px 0 8px; color: var(--ink); scroll-margin-top: 40px; }
 article p, article li { font-size: 19px; line-height: 1.6; }
-article ul { margin: 0; padding-left: 22px; }
+article ul, article ol { margin: 0; padding-left: 22px; }
 article li { margin: 8px 0; }
+article .table { overflow-x: auto; margin: 24px 0; }
+article table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.4; }
+article th, article td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+article thead th { font-weight: 600; }
 article strong { font-weight: 600; }
 article a { color: inherit; text-underline-offset: 3px; }
 article .cta { margin-top: 48px; }
